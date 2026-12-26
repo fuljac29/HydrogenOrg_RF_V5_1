@@ -5,6 +5,7 @@ import pandas as pd
 import streamlit as st
 from model import Inputs, BOUNDS, calculate, serialize, from_dict, sweep
 from reactor_animation import render_reactor
+from laser_plasma_research import render as render_laser_research
 
 st.set_page_config(page_title='HydrogenOrg | RF Research Lab', page_icon='⚗️', layout='wide')
 st.markdown('''<style>.stApp{background:#07131f;color:#e6eff6}section[data-testid="stSidebar"]{background:#102434}h1,h2,h3{color:#56dce5!important}div[data-testid="stMetric"]{background:#102a3b;padding:10px;border-radius:12px;border-top:2px solid #86d766}.stButton>button{border-color:#56cbd9}.block-container{padding-top:3.5rem}h1{font-size:2rem!important;margin-bottom:0!important}</style>''',unsafe_allow_html=True)
@@ -56,7 +57,7 @@ for col,label,value in zip(cols,['Net H₂ production','Total electricity','Spec
 if not r['eligible']: st.error('Energy-infeasible assumptions: available process energy cannot cover gross H₂ chemical enthalpy. All displayed results are diagnostic; animation is suspended.')
 elif not r['h2_kg_h']: st.warning('No hydrogen output for this scenario.')
 else: pass
-tabs=st.tabs(['Live reactor','Mass & energy','Compare scenarios','Parameter sweep','Method & limitations'])
+tabs=st.tabs(['Live reactor','Mass & energy','Compare scenarios','Parameter sweep','Method & limitations','Laser & plasma research'])
 with tabs[0]:
  controls=st.columns([1,1,1])
  motion=controls[0].toggle('Animate process flows',value=True)
@@ -149,4 +150,7 @@ Ammonia, hydrocarbons, vehicle range and batteries are outside this edition. No 
 ### Using this public research tool
 Inputs and saved comparisons belong to the current session. Export JSON to retain your assumptions. The animation uses a compressed visual scale and does not represent real fluid velocities or MHz oscillations. Dashed component outlines identify conceptual blocks.
 ''')
+with tabs[5]:
+ st.caption('Independent comparison assumptions; the RF sidebar model is unchanged and is not automatically copied into this comparator.')
+ render_laser_research()
 st.divider();st.caption('HydrogenOrg · Research model • AC/RF plasma • Transparent assumptions • Experimental validation required')
